@@ -1,0 +1,122 @@
+.section {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vw, 120px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 32%, 520px);
+  gap: clamp(2rem, 5vw, 80px);
+  align-items: center;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.6vw, 35px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.list {
+  list-style: none;
+}
+
+.item {
+  border-top: 1px solid var(--ink);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--ink);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  width: 100%;
+  padding-block: clamp(1rem, 2vw, 1.75rem);
+  text-align: left;
+}
+
+.num {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.5vw, 80px);
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.q {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.4vw, 35px);
+  line-height: 1.1;
+  transition: color 0.2s ease;
+}
+
+.active {
+  color: var(--orange);
+}
+
+.icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 4vw, 56px);
+  height: clamp(36px, 4vw, 56px);
+  transition: transform 0.25s ease;
+}
+
+.icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.iconOpen {
+  transform: rotate(45deg);
+}
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+  padding-left: clamp(3rem, 6.5vw, 118px);
+}
+
+.answer > p {
+  overflow: hidden;
+  max-width: 640px;
+  font-size: clamp(0.95rem, 1.1vw, 20px);
+  line-height: 1.5;
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+}
+
+.answerOpen > p {
+  padding-bottom: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.figure {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+  .figure {
+    order: -1;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+}

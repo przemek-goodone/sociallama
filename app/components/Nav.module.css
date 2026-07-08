@@ -1,0 +1,189 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--plum);
+  border-bottom: 1px solid rgba(251, 250, 246, 0.2);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 9px var(--gutter);
+}
+
+.logo {
+  flex-shrink: 0;
+  display: block;
+}
+
+.logo img {
+  height: clamp(48px, 4vw, 73px);
+  width: auto;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.4vw, 64px);
+  margin-left: auto;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.link:hover {
+  color: var(--orange);
+}
+
+.caret {
+  width: 16px;
+  height: 16px;
+  /* icon ships as dark ink — tint it to the cream link colour */
+  filter: brightness(0) saturate(100%) invert(97%) sepia(4%) saturate(300%)
+    brightness(105%);
+  transition: transform 0.2s ease;
+}
+
+/* ---- USŁUGI dropdown ---- */
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.submenu {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: -22px;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  background: var(--plum-dark);
+  border: 1px solid rgba(251, 250, 246, 0.15);
+  box-shadow: 0 16px 34px rgba(43, 31, 36, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 200;
+}
+
+/* invisible bridge so the pointer can cross the gap without closing */
+.submenu::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 18px;
+}
+
+.dropdown:hover .submenu,
+.dropdown:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown:hover .caret,
+.dropdown:focus-within .caret {
+  transform: rotate(180deg);
+}
+
+.subLink {
+  padding: 11px 26px;
+  color: var(--cream);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.subLink:hover {
+  color: var(--orange);
+  background: rgba(251, 250, 246, 0.06);
+}
+
+.cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 29px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.cta img {
+  width: 28px;
+  height: 28px;
+}
+
+.cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Trim the CTA on mid widths so the link row + button fit the faithful gutter */
+@media (max-width: 1500px) {
+  .cta {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    padding: 13px 22px;
+  }
+  .cta img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Below this the inline links no longer fit the 170px gutter — hamburger territory */
+@media (max-width: 1400px) {
+  .links {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .cta {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    gap: 6px;
+    padding: 11px 14px;
+  }
+  .cta img {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  .cta {
+    font-size: 9.5px;
+    padding: 9px 11px;
+  }
+  .cta img {
+    width: 15px;
+    height: 15px;
+  }
+}

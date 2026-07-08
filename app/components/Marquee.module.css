@@ -1,0 +1,86 @@
+/*
+ * Tilted ribbon sitting exactly on the border between the sections above and
+ * below: the section itself has zero flow height, so the neighbours meet at
+ * one line, and the rotated band is centred on it. The band is thicker than
+ * the seam's rise across the viewport (100vw * tan(2.5°) ≈ 4.4vw), so its
+ * diagonal edges fully cover the straight boundary — plum above, cream below.
+ * Figma: band ≈ 161px @ 1920 (8.4vw), angle ≈ 2.5°, rising to the right.
+ */
+.section {
+  position: relative;
+  height: 0;
+  z-index: 2;
+  --band-h: clamp(3.25rem, 8.4vw, 161px);
+  --half: calc(var(--band-h) / 2 + 3.5vw);
+}
+
+.clip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--half));
+  height: calc(2 * var(--half));
+  overflow: clip;
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  top: 50%;
+  left: -7%;
+  width: 114%;
+  height: var(--band-h);
+  transform: translateY(-50%) rotate(-2.5deg);
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 32s linear infinite;
+}
+
+.unit {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4.17vw, 80px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Plum variant (Branże page): plum band, cream text */
+.plum .band {
+  background: var(--plum);
+}
+
+.plum .unit {
+  color: var(--cream);
+}
+
+.bold {
+  font-weight: 800;
+  margin-right: 0.35em;
+}
+
+.light {
+  font-weight: 400;
+  margin-right: 0.55em;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

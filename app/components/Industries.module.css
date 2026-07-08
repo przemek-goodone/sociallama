@@ -1,0 +1,71 @@
+.section {
+  background: var(--sand);
+}
+
+.grid {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 120px) var(--gutter);
+  display: flex;
+  gap: clamp(16px, 1.7vw, 33px);
+}
+
+.col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 1.9vw, 36px);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tall {
+  /* 800 x 974 in Figma */
+  aspect-ratio: 800 / 974;
+}
+
+.short {
+  /* 800 x 400 in Figma */
+  aspect-ratio: 800 / 400;
+}
+
+.card img {
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Plum gradient darkening the bottom-left for legibility (Figma 246deg) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    246deg,
+    rgba(146, 49, 86, 0) 9%,
+    rgba(114, 35, 65, 1) 100%
+  );
+}
+
+.label {
+  position: absolute;
+  left: clamp(1.25rem, 2vw, 2.5rem);
+  bottom: clamp(1.25rem, 2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.1vw, 60px);
+  line-height: 1;
+  color: var(--orange);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    flex-direction: column;
+  }
+}

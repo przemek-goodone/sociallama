@@ -1,0 +1,68 @@
+:root {
+  /* Brand palette — pulled from the Figma tokens */
+  --plum: #923156;
+  --plum-dark: #722341;
+  --plum-deep: #46313a;
+  --orange: #ed8c1b;
+  --ink: #2b1f24;
+  --cream: #fbfaf6;
+  --sand: #f0ece3;
+  --paper: #f4f1f6;
+
+  --font-display: var(--font-exo2), system-ui, sans-serif;
+  --font-body: var(--font-exo2), system-ui, sans-serif;
+  --font-alt: var(--font-manrope), system-ui, sans-serif;
+
+  /* Horizontal page gutter — 170px on the 1920 canvas, fluid below that */
+  --gutter: clamp(1.25rem, 8.85vw, 170px);
+  --maxw: 1920px;
+
+  /* Sticky nav height — used to size the hero to the remaining viewport */
+  --nav-h: 92px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: var(--font-body);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}

@@ -1,0 +1,48 @@
+.section {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.inner {
+  max-width: 1090px;
+  margin-inline: auto;
+  padding: clamp(3.5rem, 8vw, 130px) var(--gutter);
+  text-align: center;
+  position: relative;
+}
+
+.mark {
+  display: block;
+  font-family: var(--font-alt);
+  font-weight: 800;
+  font-size: clamp(5rem, 12vw, 160px);
+  line-height: 0.5;
+  color: var(--orange);
+  margin-bottom: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.quote {
+  font-family: var(--font-alt);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2.6vw, 38px);
+  line-height: 1.32;
+  color: rgba(43, 31, 36, 0.82);
+}
+
+.author {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  font-family: var(--font-alt);
+  font-size: clamp(0.95rem, 1.1vw, 16px);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.company::before {
+  content: " · ";
+}
+
+.company {
+  color: rgba(43, 31, 36, 0.6);
+}

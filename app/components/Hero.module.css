@@ -1,0 +1,135 @@
+.hero {
+  position: relative;
+  /* Semi-transparent Figma gradient composited over white → matches the design's brighter pink */
+  background: linear-gradient(
+      231deg,
+      rgba(146, 49, 86, 0.7) 28%,
+      rgba(114, 35, 65, 1) 88%
+    ),
+    #ffffff;
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+}
+
+/* ---- Headline: vertically centred, left-aligned lockup ---- */
+.headline {
+  position: relative;
+  margin-left: var(--gutter);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.strategy {
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4.3vw, 70px);
+  line-height: 1;
+  color: var(--cream);
+}
+
+.works {
+  font-weight: 700;
+  font-size: clamp(3rem, 9.3vw, 150px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--orange);
+}
+
+.brand {
+  font-weight: 300;
+  font-size: clamp(1.9rem, 5.6vw, 90px);
+  line-height: 1.05;
+  color: var(--cream);
+}
+
+/* ---- Llama: bottom-right, bleeds toward the edge ---- */
+.llama {
+  position: absolute;
+  bottom: 0;
+  right: max(0px, calc(var(--gutter) - 70px));
+  z-index: 2;
+  width: clamp(320px, 44vw, 720px);
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---- Social rail: floating on the right edge ---- */
+.socials {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: var(--gutter);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  list-style: none;
+}
+
+.socialBtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--orange);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.socialBtn img {
+  width: 22px;
+  height: 22px;
+}
+
+.socialBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+/* ---- Reflow to a stacked, centred layout on narrow screens ---- */
+@media (max-width: 900px) {
+  .inner {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem var(--gutter) 0;
+  }
+
+  .headline {
+    position: static;
+    margin-left: 0;
+    max-width: none;
+    align-items: center;
+    order: 1;
+  }
+
+  .socials {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    order: 2;
+    margin-top: 1.75rem;
+  }
+
+  .llama {
+    position: static;
+    order: 3;
+    width: min(78%, 360px);
+    margin-top: 1.5rem;
+  }
+}
